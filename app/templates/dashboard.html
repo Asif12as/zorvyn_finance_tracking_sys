@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Dashboard</h2>
+  <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+    <div style="border: 1px solid #ddd; padding: 12px;">
+      <div>Total Income</div>
+      <div style="font-size: 20px; font-weight: bold;">{{ "%.2f"|format(summary.total_income) }}</div>
+    </div>
+    <div style="border: 1px solid #ddd; padding: 12px;">
+      <div>Total Expense</div>
+      <div style="font-size: 20px; font-weight: bold;">{{ "%.2f"|format(summary.total_expense) }}</div>
+    </div>
+    <div style="border: 1px solid #ddd; padding: 12px;">
+      <div>Balance</div>
+      <div style="font-size: 20px; font-weight: bold;">{{ "%.2f"|format(summary.balance) }}</div>
+    </div>
+  </div>
+
+  <h3 style="margin-top: 24px;">Recent Transactions</h3>
+  {% if recent|length == 0 %}
+    <div>No transactions yet.</div>
+  {% else %}
+    <table style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr>
+          <th style="text-align: left; border-bottom: 1px solid #ddd; padding: 8px;">Date</th>
+          <th style="text-align: left; border-bottom: 1px solid #ddd; padding: 8px;">Type</th>
+          <th style="text-align: left; border-bottom: 1px solid #ddd; padding: 8px;">Category</th>
+          <th style="text-align: right; border-bottom: 1px solid #ddd; padding: 8px;">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in recent %}
+          <tr>
+            <td style="border-bottom: 1px solid #eee; padding: 8px;">{{ t.date }}</td>
+            <td style="border-bottom: 1px solid #eee; padding: 8px;">{{ t.type }}</td>
+            <td style="border-bottom: 1px solid #eee; padding: 8px;">{{ t.category }}</td>
+            <td style="border-bottom: 1px solid #eee; padding: 8px; text-align: right;">{{ "%.2f"|format(t.amount) }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title if title else "Finance Tracking" }}</title>
+  </head>
+  <body>
+    <div style="max-width: 900px; margin: 24px auto; font-family: Arial, sans-serif;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+          <a href="/ui/dashboard">Dashboard</a>
+          |
+          <a href="/ui/transactions">Transactions</a>
+        </div>
+        <div>
+          {% if user %}
+            <span>{{ user.name }} ({{ user.role }})</span>
+            <form action="/ui/logout" method="post" style="display: inline;">
+              <button type="submit">Logout</button>
+            </form>
+          {% else %}
+            <a href="/ui/login">Login</a> | <a href="/ui/register">Register</a>
+          {% endif %}
+        </div>
+      </div>
+      <hr />
+      {% block content %}{% endblock %}
+    </div>
+  </body>
+</html>

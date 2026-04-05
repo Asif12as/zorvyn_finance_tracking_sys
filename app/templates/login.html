@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Login</h2>
+  {% if error %}
+    <div style="color: #b00020; margin-bottom: 12px;">{{ error }}</div>
+  {% endif %}
+  <form action="/ui/login" method="post">
+    <div style="margin-bottom: 8px;">
+      <label>Email</label><br />
+      <input type="email" name="email" required style="width: 320px;" />
+    </div>
+    <div style="margin-bottom: 8px;">
+      <label>Password</label><br />
+      <input type="password" name="password" required style="width: 320px;" />
+    </div>
+    <button type="submit">Login</button>
+  </form>
+  <p style="margin-top: 12px;">
+    No account? <a href="/ui/register">Register</a>
+  </p>
+{% endblock %}
